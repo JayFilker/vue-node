@@ -104,6 +104,15 @@ app.get('/login', function(req, res) {
   const state = generateRandomString(16)
   const scope = 'streaming user-read-private user-read-email user-modify-playback-state user-read-playback-state'
 
+  // res.redirect('https://accounts.spotify.com/authorize?' +
+  //   querystring.stringify({
+  //     response_type: 'code',
+  //     client_id: client_id,
+  //     scope: scope,
+  //     redirect_uri: redirect_uri,
+  //     state: state,
+  //   }))
+
   res.redirect('https://accounts.spotify.com/authorize?' +
     querystring.stringify({
       response_type: 'code',
@@ -111,7 +120,9 @@ app.get('/login', function(req, res) {
       scope: scope,
       redirect_uri: redirect_uri,
       state: state,
-    }))
+      show_dialog: true, // 强制显示授权对话框
+      login_hint: 'deerkesi3815@gmail.com' // 可选的登录提示
+    }));
 })
 
 // Node.js + Express 示例
